@@ -1,23 +1,33 @@
-#!/usr/bin/env python3
+class Plant:
+    def __init__(self, name: str, height: float, year: int) -> None:
+        self.name: str = name
+        self.height: float = height
+        self.year: int = year
 
-class Plant():
-	def __init__(self, name, height, day):
-		self._name = name
-		self._height = height
-		self._day = day
-	def show(self):
-		return f"{self._name.capitalize()}: {self._height:.1f}cm, {self._day} days old"
-	def grow(self):
-		self._height += 0.8
-	def age(self):
-		self._day += 1
+    def grow(self) -> float:
+        growth_increment: float = 0.8
+        self.height += growth_increment
+        return growth_increment
 
-if __name__ == '__main__':
-	names = ["rose", "oak", "cactus", "sunflower", "fern"]
-	heights = [25.0, 200.0, 5.0, 80.0, 15.0]
-	days = [30, 365, 90, 45, 120]
-	print("=== Plant Factory Output ===")
-	for i in range(0, 5):
-		dummy = Plant(names[i], heights[i], days[i])
-		print(f"Created: {dummy.show()}")
-	dummy = None
+    def age(self) -> None:
+        self.year += 1
+
+    def show(self) -> str:
+        return f"{self.name.capitalize()}: {self.height:.1f}cm, {self.year} days old"
+
+
+def main() -> None:
+    print("=== Plant Factory Output ===")
+    plants: list[Plant] = [
+        Plant("rose", 25.0, 30),
+        Plant("oak", 200.0, 365),
+        Plant("cactus", 5.0, 90),
+        Plant("sunflower", 80.0, 45),
+        Plant("fern", 15.0, 120),
+    ]
+    for plant in plants:
+        print(f"Created: {plant.show()}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,14 @@
+def main() -> None:
+    name: str = "Rose"
+    height: int = 25
+    age: int = 30
 
-if __name__ == '__main__':
-	print("Plant: Rose")
-	print("Heigth: 25cm")
-	print("Age: 30 days")
+    print("=== Welcome to My Gardem ===")
+    print(f"Plant: {name}")
+    print(f"Height: {height}cm")
+    print(f"Age: {age} days")
+    print("\n=== End of Program ===")
+
+
+if __name__ == "__main__":
+    main()
